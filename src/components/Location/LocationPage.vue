@@ -1,52 +1,35 @@
 <template>
-    <section>
-        <k-block-title>Location Asset View</k-block-title>
-        <kFab
-            @click="router.push({ name: 'createLocation' })"
-              class="fixed right-4-safe ios:top-15-safe material:top-18-safe z-20 bg-green-600"
-          >
-            <template #icon>
-              <img :src="PlusIcon" alt="plus icon" />
-            </template>
-          </kFab>
-        <kCard class ="block overflow-x-auto mt-8" >
-            <k-table>
-                <k-table-head>
-                    <k-table-row header>
-                        <k-table-cell header> LOCATION NAME</k-table-cell>
-                    </k-table-row>
-                </k-table-head>
-                <k-table-body>
-                  <k-table-row v-for="location in locations" :key="location.id">
-                    <k-table-cell @click="router.push({ name:'location' ,params:{id:location.id}})" >{{ location.locationName }}</k-table-cell>
-                  </k-table-row>
-                    </k-table-body>
-            </k-table>
-        </kCard>
-    </section>
+  <section class="p-4">
+    <div class="flex justify-between items-center mb-4">
+      <h1 class="text-2xl font-bold">Location Asset View</h1>
+      <Button @click="router.push({ name: 'createLocation' })" class="bg-green-600">
+        <img :src="PlusIcon" alt="plus icon" class="w-6 h-6" />
+      </Button>
+    </div>
+    <Card class="mt-8">
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>LOCATION NAME</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          <TableRow v-for="location in locations" :key="location.id" @click="router.push({ name:'location' ,params:{id:location.id}})">
+            <TableCell>{{ location.locationName }}</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
+    </Card>
+  </section>
 </template>
 
 <script setup>
 import {onMounted, ref} from 'vue';
-import {
-  kBlockTitle,
-  kList,
-  kListInput, kApp as KApp, kButton as KButton,
-    kCard,
-    kTable,
-    kTableHead,
-    kTableBody,
-    kTableRow,
-    kTableCell,
-    kPage,
-    kNavbar,
-    kFab
-
-
-} from "konsta/vue";
+import { Button } from '@/components/ui/button'
+import { Card } from '@/components/ui/card'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import {useRouter} from "vue-router";
 import PlusIcon from '../../assets/plus-large-svgrepo-com.svg'
-import location from "./Location.vue";
 
 
 const locations = ref([]);

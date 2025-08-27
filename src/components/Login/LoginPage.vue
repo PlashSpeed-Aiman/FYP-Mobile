@@ -1,15 +1,10 @@
 <script setup>
 import { ref } from 'vue';
-import {
-  kPage,
-  kNavbar,
-  kNavbarBackLink,
-  kBlockTitle,
-  kList,
-  kListInput, kApp as KApp, kButton as KButton,
-} from "konsta/vue";
-import {useRouter} from "vue-router";
-import {useLoginService} from "./LoginService";
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { useRouter } from "vue-router";
+import { useLoginService } from "./LoginService";
 const isLoading = ref(false);
 const router = useRouter()
 const username = ref('');
@@ -22,43 +17,43 @@ async function Login() {
   console.log('Login');
   isLoading.value = true; // Show loading animation
 
-/*
-  let result = await loginService.login(username.value, password.value);
-*/
+  /*
+    let result = await loginService.login(username.value, password.value);
+  */
   localStorage.setItem('authenticated', "true");
 
-/*  if(result.length > 0){*/
+  /*  if(result.length > 0){*/
   setTimeout(() => {
     isLoading.value = false; // Hide loading animation after some time (simulating async action)
     router.push('/');
   }, 1000); // Simulating a delay, replace with your actual login logic
-/*  }*/
+  /*  }*/
 
 
 }
 </script>
 
 <template>
-  <k-app >
-    <k-page colors="bgIos"  class="flex flex-col justify-center items-center">
-      <section class="flex flex-col border px-5 py-5 rounded-md bg-zinc-100">
-
-      <k-block-title large class="text-2xl mx-auto ">Login</k-block-title>
-      <k-list>
-        <k-list-input :value="username" class=""  @input="username = $event.target.value" label="Username" type="text" placeholder="Your username"></k-list-input>
-        <k-list-input :value="password" class=" mx-auto"  @input="password = $event.target.value" label="Password" type="password" placeholder="Your password"></k-list-input>
-      </k-list>
-      <k-button @click="Login" tonal-material class="mx-auto max-w-64 bg-lime-400">
-        <p class="">Sign In</p>
-        <span  v-if="isLoading" class=" absolute inset-x-52 mx-2 loading-animation"></span>
-      </k-button>
-      <k-button tonal-material clear class="touch-ripple-current mx-auto  max-w-64 text-lime-500">Forgot Password?</k-button>
-      </section>
-
-    </k-page>
-  </k-app>
-
-
+  <div class="flex flex-col justify-center items-center h-screen">
+    <section class="flex flex-col border px-5 py-5 rounded-md bg-zinc-100">
+      <h1 class="text-2xl font-bold mx-auto mb-4">Login</h1>
+      <div class="grid gap-4">
+        <div class="grid gap-2">
+          <Label for="username">Username</Label>
+          <Input id="username" v-model="username" placeholder="Your username" />
+        </div>
+        <div class="grid gap-2">
+          <Label for="password">Password</Label>
+          <Input id="password" v-model="password" type="password" placeholder="Your password" />
+        </div>
+      </div>
+      <Button @click="Login" class="mt-4 w-full bg-lime-400">
+        Sign In
+        <span v-if="isLoading" class="ml-2 loading-animation"></span>
+      </Button>
+      <Button variant="link" class="mt-2 text-lime-500">Forgot Password?</Button>
+    </section>
+  </div>
 </template>
 
 <style scoped>

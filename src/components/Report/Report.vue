@@ -1,17 +1,15 @@
 <script setup>
-import {onMounted, ref} from 'vue';
-import {
-  kBlockTitle,
-  kList,
-  kListInput, kApp as KApp, kButton as KButton,
-    kCard
-} from "konsta/vue";
-import {useRouter} from "vue-router";
+import { onMounted, ref } from 'vue';
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { useRouter } from "vue-router";
 
-const report = ref([]);
+const report = ref({});
 const router = useRouter();
-function getReports(){
-  fetch('http://api-asset.zapzyntax.online/Report/GetReports/' + router.currentRoute.value.params.id, {
+function getReports() {
+  fetch('http://api-asset.zapzyntax.online/Report/GetReport/' + router.currentRoute.value.params.id, {
     method: 'GET',
     headers: {
       'Content-Type': 'application/json'
@@ -27,31 +25,31 @@ onMounted(() => {
   getReports();
 });
 
+const editReport = () => {
+  // edit logic
+}
+
 </script>
 
 <template>
-  <section>
-    <k-block-title class="text-xl">Report Asset View</k-block-title>
-    
-      <k-card class="my-10" >
-          <k-list>
-              <k-list-item class="font-bold border-b" title="Report Name: " >
-                  <template  #inner>
-                      <p class="font-normal">{{ report?.name ?? 'Not Available' }}</p>
-                  </template>
-              </k-list-item>
-          </k-list>
-      </k-card>
-      
-      <div class="px-5 ">
-        <k-list-input placeholder="Edit here" class="-mx-5"></k-list-input>
-      </div>
-    
-    <section class="flex gap-2 mx-5 my-4"> 
-    <k-button class="px-5  " @click="createReport">Apply</k-button>
-    </section>
-
-  
+  <section class="p-4">
+    <h1 class="text-2xl font-bold mb-4">Report Asset View</h1>
+    <Card class="my-10">
+      <CardHeader>
+        <CardTitle>Report Name: {{ report?.name ?? 'Not Available' }}</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <div class="grid gap-4">
+          <div class="grid gap-2">
+            <Label for="report-name">Report Name</Label>
+            <Input id="report-name" v-model="report.name" placeholder="Edit here" />
+          </div>
+          <div class="flex gap-2">
+            <Button @click="editReport">Apply</Button>
+          </div>
+        </div>
+      </CardContent>
+    </Card>
   </section>
 </template>
 

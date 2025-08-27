@@ -1,11 +1,8 @@
 <script setup>
 import {onMounted, ref} from 'vue';
-import {
-  kBlockTitle,
-  kList,
-  kListInput, kApp as KApp, kButton as KButton,
-    kCard
-} from "konsta/vue";
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
 import {useRouter} from "vue-router";
 
 const assets = ref([]);
@@ -46,46 +43,43 @@ onMounted(() => {
 
 <template>
   <section class="px-2">
-
-    <k-block-title class="mx-2 text-xl">
-
-      Assets
-    </k-block-title>
-    <k-list>
-    <div class="bg-lime-400 border px-3 py-2 mx-5 my-3 rounded-md flex justify-center">
-      <div>
-        <h1 class="text-2xl font-bold text-center" >{{ assets.length }}</h1>
-        <span>Total Assets</span>
-    </div>
-    </div>
+    <h1 class="mx-2 text-2xl font-bold">Assets</h1>
+    <div>
+      <div class="bg-lime-400 border px-3 py-2 mx-5 my-3 rounded-md flex justify-center">
+        <div>
+          <h1 class="text-2xl font-bold text-center" >{{ assets.length }}</h1>
+          <span>Total Assets</span>
+        </div>
+      </div>
       <div class="px-5">
-        <k-list-input placeholder="Search" class="-mx-4"></k-list-input>
-        <k-button @click="()=>router.push({name:'CreateAsset'})" outline class="flex-1 border border-gray-300" >Create Asset</k-button>
+        <Input placeholder="Search" class="my-2"></Input>
+        <Button @click="()=>router.push({name:'CreateAsset'})" variant="outline" class="w-full">Create Asset</Button>
       </div>
 
-      <section v-for="asset in assets" :key="asset.id" class="">
-        <k-card   class="shadow flex flex-col border border-zinc-200">
-          <section class="flex flex-col gap-1 p-1">
-            <h1 class="font-bold text-lg">
-              {{ asset.assetName }}
-            </h1>
+      <section v-for="asset in assets" :key="asset.id" class="p-4">
+        <Card>
+          <CardHeader>
+            <CardTitle>{{ asset.assetName }}</CardTitle>
+          </CardHeader>
+          <CardContent>
             <p class="font-bold">
               SKU:
-              <span class="font-normal">{{ asset.sku }}</span></p>
+              <span class="font-normal">{{ asset.sku }}</span>
+            </p>
             <div class="flex gap-2 items-center w-full">
-
               <p class="font-bold">
-              Physical Location ID: 
-              <span class="font-normal"> {{ asset.locationId }}</span></p>
+                Physical Location ID:
+                <span class="font-normal"> {{ asset.locationId }}</span>
+              </p>
             </div>
-            <k-button class="bg-white w-full mx-auto border-gray-300" @click="router.push({name:'Asset',params:{id:asset.id}})" outline >View</k-button>
-            <k-button class=" border-none w-full mx-auto bg-red-600 text-white" @click="deleteAsset(asset)" outline >Delete</k-button>
-          </section>
-
-        </k-card>
+          </CardContent>
+          <CardFooter class="flex justify-between">
+            <Button variant="outline" @click="router.push({name:'Asset',params:{id:asset.id}})">View</Button>
+            <Button variant="destructive" @click="deleteAsset(asset)">Delete</Button>
+          </CardFooter>
+        </Card>
       </section>
-    </k-list>
-
+    </div>
   </section>
 </template>
 

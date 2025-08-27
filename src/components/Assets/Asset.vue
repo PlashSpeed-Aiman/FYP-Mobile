@@ -1,80 +1,59 @@
 
 <template>
-    <section>
-        <k-block-title class= "mx-2 text-xl">Asset Information</k-block-title>
-
-    <k-list class="shadow border  border-zinc-200" strong  inset>
-      <div class="my-5 mx-5">
-        <k-button @click="()=>router.push({name:'EditAsset', params:{id:asset.id}})" class="border-gray-300 bg-white" outline>Edit</k-button>
-
-      </div>
-      <k-list-item class="font-bold border-b" title="Asset Name" >
-        <template #inner>
-            <p class="font-normal">{{ asset?.assetName ?? 'Not Available' }}</p>
-        </template>
-      </k-list-item>
-      <k-list-item class="font-bold border-b"    title="SKU:" >
-        <template  #inner>
-            <p class="font-normal"> {{  asset?.sku ?? 'Not Available' }}</p>
-        </template>
-      </k-list-item>
-      <k-list-item class="font-bold border-b" title="Owner: " >
-        <template  #inner>
-            <p class="font-normal"  >{{ owner.name ?? "Not Available" }}</p>
-        </template>
-      </k-list-item>
-      <k-list-item  class="font-bold border-b" title="Acquisition Date: " >
-        <template  #inner>
-            <p class="font-normal">{{ asset?.purchaseDate ?? 'Not Available'}}</p>
-        </template>
-      </k-list-item>
-        <k-list-item class="font-bold border-b" title="Serial Number: " >
-            <template  #inner>
-                <p class="font-normal">{{ asset?.serialNo ?? 'Not Available'}}</p>
-            </template>
-        </k-list-item>
-        <k-list-item class="font-bold border-b" title="Physical Location: " >
-            <template  #inner>
-                <p class="font-normal">{{ location?.locationName ?? 'Not Available' }}</p>
-            </template>
-        </k-list-item>
-        <k-list-item class="font-bold border-b" title="Asset Type: " >
-            <template  #inner>
-                <p class="font-normal"> {{ category?.name ?? 'Not Available' }} </p>
-            </template>
-        </k-list-item>
-        <k-list-item class="font-bold border-b" title="Supply by: " >
-            <template  #inner>
-                <p class="font-normal">{{ supplier?.name ?? 'Not Available' }}</p>
-            </template>
-        </k-list-item>
-        <k-list-item  class="font-bold border-b"title="Price: " >
-            <template  #inner>
-                <p class="font-normal">{{ asset?.price ?? 'Not Available' }}</p>
-            </template>
-        </k-list-item>
-        </k-list>   
-    </section>
-
-
+  <section class="p-4">
+    <h1 class="text-2xl font-bold mb-4">Asset Information</h1>
+    <Card>
+      <CardHeader>
+        <Button @click="()=>router.push({name:'EditAsset', params:{id:asset.id}})" variant="outline">Edit</Button>
+      </CardHeader>
+      <CardContent>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <p class="font-bold">Asset Name</p>
+            <p>{{ asset?.assetName ?? 'Not Available' }}</p>
+          </div>
+          <div>
+            <p class="font-bold">SKU:</p>
+            <p>{{  asset?.sku ?? 'Not Available' }}</p>
+          </div>
+          <div>
+            <p class="font-bold">Owner:</p>
+            <p>{{ owner.name ?? "Not Available" }}</p>
+          </div>
+          <div>
+            <p class="font-bold">Acquisition Date:</p>
+            <p>{{ asset?.purchaseDate ?? 'Not Available'}}</p>
+          </div>
+          <div>
+            <p class="font-bold">Serial Number:</p>
+            <p>{{ asset?.serialNo ?? 'Not Available'}}</p>
+          </div>
+          <div>
+            <p class="font-bold">Physical Location:</p>
+            <p>{{ location?.locationName ?? 'Not Available' }}</p>
+          </div>
+          <div>
+            <p class="font-bold">Asset Type:</p>
+            <p>{{ category?.name ?? 'Not Available' }}</p>
+          </div>
+          <div>
+            <p class="font-bold">Supply by:</p>
+            <p>{{ supplier?.name ?? 'Not Available' }}</p>
+          </div>
+          <div>
+            <p class="font-bold">Price:</p>
+            <p>{{ asset?.price ?? 'Not Available' }}</p>
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  </section>
 </template>
-
-
-
-
 
 <script setup>
 import {onMounted, ref} from 'vue';
-import {
-  kBlockTitle,
-  kList,
-  kListItem,
-    kApp as KApp, kButton as KButton,
-    kPage,
-    kNavbar
-
-
-} from "konsta/vue";
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import {useRouter} from "vue-router";
 const owner = ref([]);
 const supplier = ref([]);

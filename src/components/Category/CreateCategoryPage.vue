@@ -1,44 +1,47 @@
 <template>
-  <section>
-    <k-block-title class="mx-2 text-xl">Category</k-block-title>
-  <k-list>
-    <k-list-input :value="categoryName"
-                  @input="categoryName = $event.target.value" label="Category" type="text" placeholder="Category of asset"></k-list-input>
-  </k-list>
-    <section class="flex gap-2 mx-5 my-4">
-     <KButton>Cancel</KButton>
-     <KButton @click="createCategory">Apply</KButton>
-    </section>
+  <section class="p-4">
+    <h1 class="text-2xl font-bold mb-4">Category</h1>
+    <div class="grid gap-4">
+      <div class="grid gap-2">
+        <Label for="category-name">Category</Label>
+        <Input id="category-name" v-model="categoryName" placeholder="Category of asset" />
+      </div>
+      <div class="flex gap-2">
+        <Button variant="outline" @click="router.back()">Cancel</Button>
+        <Button @click="createCategory">Apply</Button>
+      </div>
+    </div>
   </section>
 </template>
 
 <script setup>
-    import { ref } from 'vue';
-    import {
-     
-      kBlockTitle,
-      kList,
-      kListInput, kApp as KApp, kButton as KButton,
-    } from "konsta/vue";
-    import {useRouter} from "vue-router";
-    const isLoading = ref(false);
-    const router = useRouter()
-    const categoryName = ref('');
-    function createCategory(){
-      fetch('http://api-asset.zapzyntax.online/Category/CreateCategory', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-
-          name: categoryName.value
-        })
-      }).then(response => {
-        alert('Category created successfully');
-        console.log(response);
-      }).catch(error => {
-        console.log(error);
-      });
+import { ref } from 'vue';
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { useRouter } from "vue-router";
+const isLoading = ref(false);
+const router = useRouter()
+const categoryName = ref('');
+function createCategory() {
+  fetch('http://api-asset.zapzyntax.online/Category/CreateCategory', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      name: categoryName.value
+    })
+  }).then(response => {
+    if (response.ok) {
+      alert('Category created successfully');
+      router.push({ name: 'categories' });
+    } else {
+      alert('Error creating category');
     }
-    </script>
+    console.log(response);
+  }).catch(error => {
+    console.log(error);
+  });
+}
+</script>

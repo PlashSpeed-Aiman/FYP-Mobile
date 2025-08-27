@@ -1,14 +1,12 @@
 <script setup>
 import {onMounted, ref} from 'vue';
-import {
-  kBlockTitle,
-  kList,
-  kListInput, kApp as KApp, kButton as KButton,
-  kCard, kListItem as KListItem
-} from "konsta/vue";
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
 import {useRouter} from "vue-router";
 
-const location = ref([]);
+const location = ref({});
 const router = useRouter();
 function getLocations(){
   fetch('http://api-asset.zapzyntax.online/Location/GetLocation/' + router.currentRoute.value.params.id ,{
@@ -47,26 +45,24 @@ onMounted(() => {
 </script>
 
 <template>
-  <section>
-    <k-block-title class="text-xl">Location Asset View</k-block-title>
-
-    <k-card class="my-15" >
-      <k-list>
-        <k-list-item class="font-bold border-b" title="Category Name: " >
-          <template  #inner>
-            <p class="font-normal">{{ location?.locationName ?? 'Not Available' }}</p>
-          </template>
-        </k-list-item>
-        <div class="px-5 ">
-          <k-list-input :value="location?.locationName"
-                        @input="location.locationName = $event.target.value"
-                        placeholder="Edit here" class="-mx-5"></k-list-input>
+  <section class="p-4">
+    <h1 class="text-2xl font-bold mb-4">Location Asset View</h1>
+    <Card class="my-10">
+      <CardHeader>
+        <CardTitle>Location Name: {{ location?.locationName ?? 'Not Available' }}</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <div class="grid gap-4">
+          <div class="grid gap-2">
+            <Label for="location-name">Location Name</Label>
+            <Input id="location-name" v-model="location.locationName" placeholder="Edit here" />
+          </div>
+          <div class="flex gap-2">
+            <Button @click="editLocation">Apply</Button>
+          </div>
         </div>
-        <div class="flex gap-2 mx-5 my-4">
-          <k-button class="px-5  " @click="editLocation">Apply</k-button>
-        </div>
-      </k-list>
-    </k-card>
+      </CardContent>
+    </Card>
   </section>
 </template>
 

@@ -6,12 +6,6 @@
 
 <script setup>
 import {onMounted, ref, watch} from 'vue';
-  import {
-    kButton,
-
-    kSearchbar,
-
-  } from 'konsta/vue';
 const suppliers = ref([]);
 async function getAssets (){
   let res = await fetch('http://localhost:5066/Supplier/GetSuppliers');

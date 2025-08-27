@@ -1,56 +1,37 @@
 <template>
-    <section>
-
-        <k-block-title class="mx-2 text-xl">Supplier Asset View</k-block-title>
-        <kFab
-            @click="router.push({ name: 'CreateSupplier' })"
-              class="fixed right-4-safe ios:top-15-safe material:top-18-safe z-20 bg-green-600"
-          >
-            <template #icon>
-              <img :src="PlusIcon" alt="plus icon" />
-            </template>
-          </kFab>
-        <k-card class ="block overflow-x-auto mt-8">
-            <k-table>
-                <k-table-head>
-                    <k-table-row header>
-                        <k-table-cell header> ASSET SUPPLIER</k-table-cell>
-                        <k-table-cell header class="text-right"> TEL. NUMBER </k-table-cell>
-                    </k-table-row>
-                </k-table-head>
-                <k-table-body>
-                    <k-table-row v-for="supplier in suppliers">
-                        <k-table-cell @click="router.push({ name:'Supplier' ,params:{id:supplier.id}})">
-                          {{supplier.name}}</k-table-cell>
-                        <k-table-cell class="text-right">{{supplier.telNo}}</k-table-cell>
-                    </k-table-row>
-                    </k-table-body>
-            </k-table>
-        </k-card>
-    </section>
+  <section class="p-4">
+    <div class="flex justify-between items-center mb-4">
+      <h1 class="text-2xl font-bold">Supplier Asset View</h1>
+      <Button @click="router.push({ name: 'CreateSupplier' })" class="bg-green-600">
+        <img :src="PlusIcon" alt="plus icon" class="w-6 h-6" />
+      </Button>
+    </div>
+    <Card class="mt-8">
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>ASSET SUPPLIER</TableHead>
+            <TableHead class="text-right">TEL. NUMBER</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          <TableRow v-for="supplier in suppliers" :key="supplier.id" @click="router.push({ name:'Supplier' ,params:{id:supplier.id}})">
+            <TableCell>{{ supplier.name }}</TableCell>
+            <TableCell class="text-right">{{ supplier.telNo }}</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
+    </Card>
+  </section>
 </template>
 
 <script setup>
 import {onMounted, ref} from 'vue';
-import {
-  kBlockTitle,
-  kList,
-  kListInput, kApp as KApp, kButton as KButton,
-    kCard,
-    kTable,
-    kTableHead,
-    kTableBody,
-    kTableRow,
-    kTableCell,
-    kPage,
-    kNavbar,
-    kFab
-
-
-} from "konsta/vue";
+import { Button } from '@/components/ui/button'
+import { Card } from '@/components/ui/card'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import {useRouter} from "vue-router";
 import PlusIcon from '../../assets/plus-large-svgrepo-com.svg'
-import supplier from "./Supplier.vue";
 
 const suppliers = ref([]);
 const router = useRouter();

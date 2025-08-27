@@ -1,6 +1,7 @@
 import { createApp } from 'vue'
 import { createMemoryHistory, createRouter,createWebHashHistory } from 'vue-router'
 import './style.css'
+import './globals.css'
 import Application from './Application.vue'
 import routes from "./routes/index.js";
 import HelloWorld from "./components/Dashboard.vue";

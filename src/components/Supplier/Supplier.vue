@@ -1,19 +1,15 @@
 <script setup>
-import {onMounted, ref} from 'vue';
-import {
-  kBlockTitle,
-  kList,
-  kListInput, kApp as KApp, kButton as KButton,
-    kCard, kListItem as KListItem, kListInput as KListInput,
-    kDialog as KDialog,
-    kDialogButton as KDialogButton,
-} from "konsta/vue";
-import {useRouter} from "vue-router";
+import { onMounted, ref } from 'vue';
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog'
+import { useRouter } from "vue-router";
 
 const supplier = ref({});
 const router = useRouter();
-const dialogOpened = ref(false);
-function GetSuppliers(){
+function GetSuppliers() {
   fetch('http://api-asset.zapzyntax.online/Supplier/GetSupplier/' + router.currentRoute.value.params.id, {
     method: 'GET',
     headers: {
@@ -34,26 +30,23 @@ const editSupplier = () => {
     },
     body: JSON.stringify(supplier.value)
   }).then(response => {
-    alert('Supplier updated successfully');
-    return response.json();
-  }).then(data => {
-    supplier.value = data;
+    if (response.ok) {
+      alert('Supplier updated successfully');
+      supplier.value = response.json();
+    } else {
+      alert('Error updating supplier');
+    }
   });
 }
 
-
-
 const deleteSupplier = () => {
-  //open a modal to confirm delete
-
-
   fetch('http://api-asset.zapzyntax.online/Supplier/DeleteSupplier/' + router.currentRoute.value.params.id, {
     method: 'DELETE',
     headers: {
       'Content-Type': 'application/json'
     }
   }).then(response => {
-    router.push({name: 'Suppliers'});
+    router.push({ name: 'Suppliers' });
   });
 }
 
@@ -64,50 +57,47 @@ onMounted(() => {
 </script>
 
 <template>
-    <section>
-      <k-block-title class="text-xl">Supplier Asset View</k-block-title>
-        <k-card class="my-15" >
-            <k-list>
-                <k-list-item class="font-bold border-b" title="Supplier Name: " >
-                    <template  #inner>
-                        <p class="font-normal">{{ supplier?.name ?? 'Not Available' }}</p>
-                    </template>
-                  <k-list-input :value="supplier?.name"
-                                @input="supplier.name = $event.target.value"  placeholder="Edit here" class=""></k-list-input>
-  
-                </k-list-item>
-              <k-list-item class="font-bold border-b" title="Telephone Number: " >
-                <template  #inner>
-                  <p class="font-normal">{{ supplier?.telNo ?? 'Not Available' }}</p>
-                </template>
-                <k-list-input :value="supplier?.telNo"
-                              @input="supplier.telNo = $event.target.value"   placeholder="Edit here" class=""></k-list-input>
-                <div class="mx-4">
-                  <k-button class="" @click= "editSupplier">Apply</k-button>
-                  <k-button class="bg-red-600 border-none mt-1" @click="() => dialogOpened = true">Delete</k-button>
-                </div>
-                <k-dialog :opened="dialogOpened" @close="dialogOpened = false">
-                  <template #title>Deleting Supplier</template>
+  <section class="p-4">
+    <h1 class="text-2xl font-bold mb-4">Supplier Asset View</h1>
+    <Card class="my-10">
+      <CardHeader>
+        <CardTitle>Supplier Details</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <div class="grid gap-4">
+          <div class="grid gap-2">
+            <Label for="supplier-name">Supplier Name</Label>
+            <Input id="supplier-name" v-model="supplier.name" />
+          </div>
+          <div class="grid gap-2">
+            <Label for="tel-no">Telephone Number</Label>
+            <Input id="tel-no" v-model="supplier.telNo" />
+          </div>
+          <div class="flex gap-2">
+            <Button @click="editSupplier">Apply</Button>
+            <AlertDialog>
+              <AlertDialogTrigger as-child>
+                <Button variant="destructive">Delete</Button>
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>Deleting Supplier</AlertDialogTitle>
+                  <AlertDialogDescription>
                     Are you sure you want to delete this supplier? This action cannot be undone.
-
-                  <template #buttons>
-                    <k-dialog-button @click="dialogOpened = false">Cancel</k-dialog-button>
-                    <k-dialog-button @click="deleteSupplier">Delete</k-dialog-button>
-                  </template>
-
-                </k-dialog>
-              </k-list-item>
-            </k-list>
-        </k-card>
-        
-        <div class="px-5 ">
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                  <AlertDialogAction @click="deleteSupplier">Delete</AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
+          </div>
         </div>
-      
-        <section class="flex gap-2 mx-5 my-4">
-  
-        </section>
-    </section>
-  </template>
+      </CardContent>
+    </Card>
+  </section>
+</template>
   
   
   <style scoped>

@@ -1,20 +1,10 @@
 <script setup>
-import {onMounted, ref} from 'vue';
-import {
-  kBlockTitle,
-  kList,
-  kListInput, kApp as KApp, kButton as KButton,
-    kCard,
-    kTable,
-    kTableHead,
-    kTableBody,
-    kTableRow,
-    kTableCell,
-    kPage,
-    kNavbar,
-    kFab
-} from "konsta/vue";
-import {useRouter} from "vue-router";
+import { onMounted, ref } from 'vue';
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { Label } from '@/components/ui/label'
+import { useRouter } from "vue-router";
 
 const asset = ref('');
 const assets = ref([]);
@@ -31,8 +21,8 @@ const getAssets = () => {
   });
 }
 
-const generateQr = async () =>{
-  if(asset.value === ''){
+const generateQr = async () => {
+  if (asset.value === '') {
     return;
   }
   const response = await fetch(`https://api.qrserver.com/v1/create-qr-code/?size=500x500&data=${asset.value}`)
@@ -48,27 +38,33 @@ onMounted(() => {
 </script>
 
 <template>
-  <section>
-    <k-block-title class="mx-2 text-xl">QR Code Generator</k-block-title>
-    <k-card class="my-10" >
-      <k-list>
-        <k-list-input label="Asset"
-                      type="select"
-                      dropdown
-                      default-value="assets[0]"
-                      placeholder="Please choose..."
-                      :value="asset"
-                      @input="e => {
-                    asset = e.target.value;
-                  }"
-        >
-          <option value="">Choose Asset</option>
-          <option v-for="asset in assets" :key="asset.id" :value="asset.id">{{asset.assetName}}</option>
-        </k-list-input>      </k-list>
-      <section class="flex gap-2 mx-5 my-4">
-        <KButton @click="generateQr">Generate</KButton>
-      </section>
-    </k-card>
+  <section class="p-4">
+    <h1 class="text-2xl font-bold mb-4">QR Code Generator</h1>
+    <Card class="my-10">
+      <CardHeader>
+        <CardTitle>Select Asset</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <div class="grid gap-4">
+          <div class="grid gap-2">
+            <Label for="asset">Asset</Label>
+            <Select v-model="asset">
+              <SelectTrigger>
+                <SelectValue placeholder="Choose Asset" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem v-for="asset in assets" :key="asset.id" :value="asset.id">
+                  {{ asset.assetName }}
+                </SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+          <div class="flex gap-2">
+            <Button @click="generateQr">Generate</Button>
+          </div>
+        </div>
+      </CardContent>
+    </Card>
   </section>
 </template>
 

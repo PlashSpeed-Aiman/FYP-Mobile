@@ -1,7 +1,7 @@
 <script setup>
 import { useRouter } from "vue-router";
 import { ref } from "vue";
-import { kApp, kPage, kNavbar,kList,kListItem } from "konsta/vue";
+import { Button } from '@/components/ui/button'
 const router = useRouter();
 const showMenu = ref(false);
 import { onClickOutside } from '@vueuse/core'
@@ -29,57 +29,47 @@ const logout = () => {
 </script>
 
 <template>
-  <k-app theme="material">
-    <k-page >
-      <k-navbar   title="Asset Management System"  :medium="true">
-        <template #left>
-          <div ref="nav" @click="toggleMenu" class="z-50 hamburger-menu cursor-pointer m-4">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
-            </svg>
+  <div>
+    <div class="border-b">
+      <div class="flex h-16 items-center px-4">
+        <Button ref="nav" @click="toggleMenu" variant="ghost">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+          </svg>
+        </Button>
+        <h1 class="text-xl font-bold ml-4">Asset Management System</h1>
+      </div>
+    </div>
+    <!-- Menu -->
+    <transition name="translateX">
+      <div class="bg-black/50 fixed h-full w-full z-50 " v-show="showMenu">
+        <transition name="translateNav">
+          <div v-show="showMenu" ref="target" class="z-50 mx-3 my-2 rounded-md bg-zinc-200 h-fit overflow-hidden menu w-56">
+            <!-- Your menu items go here -->
+            <div class="flex flex-col p-2">
+              <Button variant="ghost" @click="()=>{router.push({name:'Dashboard'})}">Home</Button>
+              <Button variant="ghost" @click="()=>router.push({name:'Assets'})">Assets</Button>
+              <Button variant="ghost" @click="()=>router.push({name:'Owners'})">Owners</Button>
+              <Button variant="ghost" @click="()=>router.push({name:'categories'})">Category</Button>
+              <Button variant="ghost" @click="()=>router.push({name:'Reports'})">Reports</Button>
+              <Button variant="ghost" @click="()=>router.push({name:'Suppliers'})">Suppliers</Button>
+              <Button variant="ghost" @click="()=>router.push({name:'locations'})">Location</Button>
+              <Button variant="ghost" @click="logout">
+                Logout
+                <span v-if="isLoading" class="ml-2 loading-animation"></span>
+              </Button>
+            </div>
           </div>
-        </template>
-
-
-
-      </k-navbar>
-      <!-- Menu -->
-      <transition name="translateX">
-        <div class="bg-black/50  fixed  h-full w-full  z-50 " v-show="showMenu">
-          <transition name="translateNav">
-        <div v-show="showMenu" ref="target"   class="z-50  mx-3 my-2 rounded-md  bg-zinc-200  h-fit overflow-hidden menu  w-56  ">
-          <!-- Your menu items go here -->
-
-          <k-list >
-            <k-list-item @click="()=>{router.push({name:'Dashboard'})}" link title="Home" />
-            <k-list-item @click="()=>router.push({name:'Assets'})" link title="Assets" />
-            <k-list-item @click="()=>router.push({name:'Owners'})" link title="Owners" />
-            <k-list-item @click="()=>router.push({name:'categories'})" link title="Category" />
-            <k-list-item @click="()=>router.push({name:'Reports'})" link title="Reports" />
-            <k-list-item @click="()=>router.push({name:'Suppliers'})" link title="Suppliers" />
-            <k-list-item @click="()=>router.push({name:'locations'})" link title="Location" />
-            <k-list-item @click="logout" link title="Logout" >
-              <template #after>
-                <span  v-if="isLoading" class=" absolute inset-x-36 loading-animation"></span>
-              </template>
-            </k-list-item>
-
-
-          </k-list>
-        </div>
-          </transition>
-
-        </div>
-
-      </transition>
-
-      <router-view v-slot="{ Component }">
-        <transition name="slide" mode="out-in">
-          <component :is="Component" />
         </transition>
-      </router-view>
-    </k-page>
-  </k-app>
+      </div>
+    </transition>
+
+    <router-view v-slot="{ Component }">
+      <transition name="slide" mode="out-in">
+        <component :is="Component" />
+      </transition>
+    </router-view>
+  </div>
 </template>
 
 <style scoped>

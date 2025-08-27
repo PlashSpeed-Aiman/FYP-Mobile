@@ -1,18 +1,17 @@
 <script setup>
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { ref } from "vue";
+import { useRouter } from "vue-router";
 
-import {
-  kButton as KButton, kList as KList,
-  kListInput as KListInput
-} from "konsta/vue";
-import {ref} from "vue";
-
-
+const router = useRouter();
 const sku = ref('');
 const reportDate = ref('');
 const reportDescription = ref('');
 const reportBy = ref('');
 
-function createReport(){
+function createReport() {
   fetch('http://api-asset.zapzyntax.online/Report/CreateReport', {
     method: 'POST',
     headers: {
@@ -29,36 +28,37 @@ function createReport(){
   }).then(data => {
     alert('Report Created');
     console.log(data);
+    router.push({ name: 'Reports' });
   });
 }
 
 </script>
 
 <template>
-  <section>
-    <k-list>
-      <k-list-input
-          :value="sku"
-          @input="sku = $event.target.value"
-          label="SKU" type="text" placeholder="#SKU12345"/>
-      <k-list-input
-          :value="reportDate"
-          @input="reportDate = $event.target.value"
-          label="Date" type="date" placeholder="Your asset name"/>
-      <k-list-input
-          :value="reportDescription"
-          @input="reportDescription = $event.target.value"
-          label="Remark Issues" type="text" placeholder="Your asset name"/>
-      <k-list-input
-          :value="reportBy"
-          @input="reportBy = $event.target.value"
-          label="Remarks By" type="text" placeholder="Your asset name"/>
-    </k-list>
-    <section class="flex gap-2 mx-5 my-4">
-      <k-button>Cancel</k-button>
-      <k-button @click="createReport" >Submit</k-button>
-    </section>
-
+  <section class="p-4">
+    <h1 class="text-2xl font-bold mb-4">Create Report</h1>
+    <div class="grid gap-4">
+      <div class="grid gap-2">
+        <Label for="sku">SKU</Label>
+        <Input id="sku" v-model="sku" placeholder="#SKU12345" />
+      </div>
+      <div class="grid gap-2">
+        <Label for="date">Date</Label>
+        <Input id="date" v-model="reportDate" type="date" />
+      </div>
+      <div class="grid gap-2">
+        <Label for="remarks">Remark Issues</Label>
+        <Input id="remarks" v-model="reportDescription" placeholder="Your asset name" />
+      </div>
+      <div class="grid gap-2">
+        <Label for="remarks-by">Remarks By</Label>
+        <Input id="remarks-by" v-model="reportBy" placeholder="Your asset name" />
+      </div>
+      <div class="flex gap-2">
+        <Button variant="outline" @click="router.back()">Cancel</Button>
+        <Button @click="createReport">Submit</Button>
+      </div>
+    </div>
   </section>
 </template>
 

@@ -4,7 +4,7 @@ import {
   BarcodeFormat,
   LensFacing,
 } from '@capacitor-mlkit/barcode-scanning';
-import {kButton} from "konsta/vue";
+import { Button } from '@/components/ui/button'
 import {ref} from "vue";
 import Modal from "./Modal.vue";
 import {useRouter} from "vue-router";
@@ -82,7 +82,7 @@ const scan = async () => {
 <template>
 <!-- capacitor camera -->
   <div class="flex flex-col justify-center mx-2 gap-2">
-    <k-button class="btn" @click="scan">Scan Single Barcode</k-button>
+    <Button class="btn" @click="scan">Scan Single Barcode</Button>
     <Teleport to="body">
       <div class="barcode-scanner-modal" v-if="openModal">
         <Modal @callback="stopScan" />

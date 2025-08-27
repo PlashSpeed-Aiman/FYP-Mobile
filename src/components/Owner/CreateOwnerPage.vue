@@ -1,52 +1,52 @@
 <script setup>
-    import { ref } from 'vue';
-    import {
-      kBlockTitle,
-      kList,
-      kListInput, kApp as KApp, kButton as KButton,
-    } from "konsta/vue";
-    import {useRouter} from "vue-router";
-    const isLoading = ref(false);
-    const router = useRouter()
-    const name = ref('');
-    const telephoneNumber = ref('');
-    function createOwner(){
-      fetch('http://api-asset.zapzyntax.online/Owner/CreateOwner', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          name: name.value,
-          telNo: telephoneNumber.value
-        })
-      }).then(response => {
-        alert('Owner created successfully');
-        console.log(response);
-      });
+import { ref } from 'vue';
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { useRouter } from "vue-router";
+const isLoading = ref(false);
+const router = useRouter()
+const name = ref('');
+const telephoneNumber = ref('');
+function createOwner() {
+  fetch('http://api-asset.zapzyntax.online/Owner/CreateOwner', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      name: name.value,
+      telNo: telephoneNumber.value
+    })
+  }).then(response => {
+    if (response.ok) {
+      alert('Owner created successfully');
+      router.push({ name: 'Owners' });
+    } else {
+      alert('Error creating owner');
     }
+    console.log(response);
+  });
+}
 
-    </script>
+</script>
 
 <template>
-
-  <section>
-    <k-block-title>Owner</k-block-title>
-    <k-list >
-        <k-list-input  :value="name"
-                       @input="name = $event.target.value" label="Name" type="text" placeholder="Owner of Asset">
-        </k-list-input>
-
-        <k-list-input :value="telephoneNumber"
-                      @input="telephoneNumber = $event.target.value" label="Telephone Number" type="telephone" placeholder="Telephone number of owner">
-        </k-list-input>
-
-      <section class="flex gap-2 mx-5 my-4">
-          <KButton>Cancel</KButton>
-          <KButton @click="createOwner" >Apply</KButton>
-        </section>
-
-    </k-list>
+  <section class="p-4">
+    <h1 class="text-2xl font-bold mb-4">Owner</h1>
+    <div class="grid gap-4">
+      <div class="grid gap-2">
+        <Label for="name">Name</Label>
+        <Input id="name" v-model="name" placeholder="Owner of Asset" />
+      </div>
+      <div class="grid gap-2">
+        <Label for="telephone">Telephone Number</Label>
+        <Input id="telephone" v-model="telephoneNumber" type="tel" placeholder="Telephone number of owner" />
+      </div>
+      <div class="flex gap-2">
+        <Button variant="outline" @click="router.back()">Cancel</Button>
+        <Button @click="createOwner">Apply</Button>
+      </div>
+    </div>
   </section>
-
 </template>

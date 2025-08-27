@@ -1,116 +1,94 @@
 <template>
-
-  <section>
-    <k-block-title class="text-xl">Assets</k-block-title>
-    <k-list class="strong-ios ">
-    <k-list-input :value="name" @input="e => {
-      name = e.target.value;
-    }" label="Asset Name" type="text" placeholder="Your asset name">
-    </k-list-input>
-
-    <k-list-input
-        :value="sku"
-        @input="e => {
-          sku = e.target.value;
-        }"
-        label="SKU" type="SKU" placeholder="SKU">
-    </k-list-input>
-
-      <k-list-input
-          :value="owner"
-          @input="e => {
-            owner = e.target.value;
-          }"
-          label="Owner"
-          type="select"
-          dropdown
-          default-value="Male"
-          placeholder="Please choose..."
-
-      >
-        <option v-for="owner in owners" :key="owner.id" :value="owner.id">{{owner.name}}</option>
-      </k-list-input>
-
-    <k-list-input 
-      :value="acquisitionDate"
-      @input="e => {
-        acquisitionDate = e.target.value;
-      }"
-      label="Acquisation Date" type="date" placeholder="Acquisation date of Asset">
-    </k-list-input>
-
-    <k-list-input 
-      :value="serialNumber"
-      @input="e => {
-        serialNumber = e.target.value;
-      }"
-      label="Serial Number" type="Serial Number" placeholder="Serial Number of Asset">
-    </k-list-input>
-
-    <k-list-input
-        dropdown
-
-        :value="location"
-      @input="e =>
-      {
-        location = e.target.value;
-      }"
-      label="Physical Location" type="select" placeholder="Location of Asset"
-    >
-      <option selected="selected" disabled>Please Select</option>
-      <option v-for="location in locations" :key="location.id" :value="location.id">{{location.locationName}}</option>
-    </k-list-input>
-
-    <k-list-input 
-      :value="category"
-      @input="e => {
-        category = e.target.value;
-      }"
-      label="Asset Type" type="select" placeholder="Type of Asset">
-      <option v-for="category in categories" :key="category.id" :value="category.id">{{category.name}}</option>
-    </k-list-input>
-
-    <k-list-input label="Supply By"
-                  type="select"
-                  dropdown
-                  default-value=""
-                  placeholder="Please choose..."
-                  :value="supplier"
-                  @input="e => {
-                    supplier = e.target.value;
-                  }"
-    >
-      <option v-for="supplier in suppliers" :key="supplier.id" :value="supplier.id">{{supplier.name}}</option>
-    </k-list-input>
-
-    <k-list-input 
-      :value="price"
-      @input="e => {
-        price = e.target.value;
-      }"
-      label="Price" type="number" placeholder="Price">
-    </k-list-input>
-    <section class="flex gap-2 mx-5 my-4">
-      <KButton>Cancel</KButton>
-      <KButton @click="createAsset">Apply</KButton>
-    </section>
-    </k-list>
-
-    </section>
-
-
+  <section class="p-4">
+    <h1 class="text-2xl font-bold mb-4">Create Asset</h1>
+    <div class="grid gap-4">
+      <div class="grid gap-2">
+        <Label for="asset-name">Asset Name</Label>
+        <Input id="asset-name" v-model="name" placeholder="Your asset name" />
+      </div>
+      <div class="grid gap-2">
+        <Label for="sku">SKU</Label>
+        <Input id="sku" v-model="sku" placeholder="SKU" />
+      </div>
+      <div class="grid gap-2">
+        <Label for="owner">Owner</Label>
+        <Select v-model="owner">
+          <SelectTrigger>
+            <SelectValue placeholder="Select an owner" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem v-for="owner in owners" :key="owner.id" :value="owner.id">
+              {{ owner.name }}
+            </SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
+      <div class="grid gap-2">
+        <Label for="acquisition-date">Acquisition Date</Label>
+        <Input id="acquisition-date" v-model="acquisitionDate" type="date" />
+      </div>
+      <div class="grid gap-2">
+        <Label for="serial-number">Serial Number</Label>
+        <Input id="serial-number" v-model="serialNumber" placeholder="Serial Number of Asset" />
+      </div>
+      <div class="grid gap-2">
+        <Label for="location">Physical Location</Label>
+        <Select v-model="location">
+          <SelectTrigger>
+            <SelectValue placeholder="Select a location" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem v-for="location in locations" :key="location.id" :value="location.id">
+              {{ location.locationName }}
+            </SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
+      <div class="grid gap-2">
+        <Label for="category">Asset Type</Label>
+        <Select v-model="category">
+          <SelectTrigger>
+            <SelectValue placeholder="Select a category" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem v-for="category in categories" :key="category.id" :value="category.id">
+              {{ category.name }}
+            </SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
+      <div class="grid gap-2">
+        <Label for="supplier">Supplier</Label>
+        <Select v-model="supplier">
+          <SelectTrigger>
+            <SelectValue placeholder="Select a supplier" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem v-for="supplier in suppliers" :key="supplier.id" :value="supplier.id">
+              {{ supplier.name }}
+            </SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
+      <div class="grid gap-2">
+        <Label for="price">Price</Label>
+        <Input id="price" v-model="price" type="number" placeholder="Price" />
+      </div>
+      <div class="flex gap-2">
+        <Button variant="outline" @click="router.back()">Cancel</Button>
+        <Button @click="createAsset">Apply</Button>
+      </div>
+    </div>
+  </section>
 </template>
 
-
 <script setup>
-import {onMounted, ref} from 'vue';
-import {
-
-  kBlockTitle,
-  kList,
-  kListInput, kApp as KApp, kButton as KButton, kBlock as KBlock,
-} from "konsta/vue";
-import {useRouter} from "vue-router";
+import { onMounted, ref } from 'vue';
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { useRouter } from "vue-router";
 
 const isLoading = ref(false);
 const owners = ref([]);
@@ -120,7 +98,7 @@ const categories = ref([]);
 const sku = ref('');
 const name = ref('');
 const owner = ref('');
-const acquisitionDate = ref(new Date().toString());
+const acquisitionDate = ref(new Date().toISOString().split('T')[0]);
 const serialNumber = ref('');
 const location = ref('');
 const router = useRouter()
@@ -129,7 +107,7 @@ const supplier = ref('');
 const price = ref(0);
 
 
-function getOwners(){
+function getOwners() {
   fetch('http://api-asset.zapzyntax.online/Owner/GetOwners', {
     method: 'GET',
     headers: {
@@ -142,7 +120,7 @@ function getOwners(){
   });
 }
 
-function getSuppliers(){
+function getSuppliers() {
   fetch('http://api-asset.zapzyntax.online/Supplier/GetSuppliers', {
     method: 'GET',
     headers: {
@@ -155,7 +133,7 @@ function getSuppliers(){
   });
 }
 
-function getLocations(){
+function getLocations() {
   fetch('http://api-asset.zapzyntax.online/Location/GetLocations', {
     method: 'GET',
     headers: {
@@ -181,25 +159,30 @@ function getCategories() {
   });
 }
 
-  function createAsset() {
+function createAsset() {
   fetch('http://api-asset.zapzyntax.online/Assets/CreateAsset', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json'
     },
     body: JSON.stringify({
-      name: name.value,
+      assetName: name.value,
       sku: sku.value,
       ownerId: owner.value,
-      acquisitionDate: acquisitionDate.value,
-      serialNumber: serialNumber.value,
+      purchaseDate: acquisitionDate.value,
+      serialNo: serialNumber.value,
       locationId: location.value,
       categoryId: category.value,
       supplierId: supplier.value,
       price: price.value
     })
   }).then(response => {
-    alert('Asset created successfully');
+    if (response.ok) {
+      alert('Asset created successfully');
+      router.push({ name: 'Assets' });
+    } else {
+      alert('Error creating asset');
+    }
     console.log(response);
 
   });

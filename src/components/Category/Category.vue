@@ -1,13 +1,9 @@
 <script setup>
 import {onMounted, ref} from 'vue';
-import {
-  kBlockTitle,
-  kList,
-  kListInput, kApp as KApp, kButton as KButton,
-  kCard, kListItem as KListItem,
-    kDialog as KDialog,
-    kDialogButton as KDialogButton,
-} from "konsta/vue";
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog'
 import {useRouter} from "vue-router";
 
 const dialogOpened = ref(false);
@@ -64,42 +60,40 @@ onMounted(() => {
 </script>
 
 <template>
-  <section>
-    <k-block-title class="mx-2 text-xl">Category Asset View</k-block-title>
-    
-      <k-card class="my-10" >
-          <k-list>
-              <k-list-item class="font-bold border-b" title="Category Name: " >
-                  <template  #inner>
-                      <p class="font-normal">{{ category?.name ?? 'Not Available' }}</p>
-                  </template>
-              </k-list-item>
-            <div class="px-5 ">
-              <k-list-input :value="category?.name"
-                            @input="category.name = $event.target.value"
-                            placeholder="Edit here" class="-mx-5"></k-list-input>
-            </div>
-            <div class="mx-4">
-              <k-button class="px-5  " @click="editCategory">Apply</k-button>
-              <k-button class="bg-red-600 border-none mt-1" @click="() => dialogOpened = true">Delete</k-button>
-            </div>
-            <k-dialog   :opened="dialogOpened" @close="dialogOpened = false">
-              <template #title>Deleting Category</template>
-              Are you sure you want to delete this category? This action cannot be undone.
-
-              <template #buttons>
-                <k-dialog-button @click="dialogOpened = false">Cancel</k-dialog-button>
-                <k-dialog-button @click="deleteCategory">Delete</k-dialog-button>
-              </template>
-
-            </k-dialog>
-          </k-list>
-      </k-card>
-      
-
-    
-
-      
+  <section class="p-4">
+    <h1 class="text-2xl font-bold mb-4">Category Asset View</h1>
+    <Card class="my-10">
+      <CardHeader>
+        <CardTitle>Category Name: {{ category?.name ?? 'Not Available' }}</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <div class="grid gap-4">
+          <div class="grid gap-2">
+            <Input v-model="category.name" placeholder="Edit here" />
+          </div>
+          <div class="flex gap-2">
+            <Button @click="editCategory">Apply</Button>
+            <AlertDialog>
+              <AlertDialogTrigger as-child>
+                <Button variant="destructive">Delete</Button>
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>Deleting Category</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    Are you sure you want to delete this category? This action cannot be undone.
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                  <AlertDialogAction @click="deleteCategory">Delete</AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
+          </div>
+        </div>
+      </CardContent>
+    </Card>
   </section>
 </template>
 

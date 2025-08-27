@@ -1,9 +1,9 @@
 <script setup>
 import { ref } from 'vue'
-import {kBlockTitle,kButton,kCard,kLink} from "konsta/vue";
-import {useRouter} from "vue-router";
-import AssetScan from "./AssetScan/AssetScan.vue";
-import {Capacitor} from "@capacitor/core";
+import { Button } from '@/components/ui/button'
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'
+import { useRouter } from "vue-router";
+import { Capacitor } from "@capacitor/core";
 
 defineProps({
   msg: String,
@@ -37,65 +37,82 @@ async function getExcel() {
 </script>
 
 <template>
-  <div>
-
-    <section class=" my-10 md:lg:grid md:lg:grid-cols-2  place-items-stretch gap-1 ">
-
-      <k-card class="shadow border border-slate-200"    header="Asset | " footer-divider >
-        <template #header>
-          <k-link class="" @click="async ()=> await router.push({name:'Assets'})" >View</k-link>
-        </template>
-        An overview of assets
-      </k-card >
-      <k-card class="shadow border border-slate-200"  header="Suppliers | ">
-        <template #header>
-          <k-link @click="goToSupplier" >View</k-link>
-        </template>
-        Manage suppliers and vendor information
-      </k-card>
-      <k-card class="shadow border border-slate-200" v-if="Capacitor.isNativePlatform()" header="Asset Scan | ">
-        <template #header>
-          <k-link @click=" async () => {
-
-            await router.push({name:'Scanner'})}">View</k-link>
-        </template>
-        Scan assets using QR codes
-      </k-card>
-      <k-card class="shadow border border-slate-200" header="Reports | ">
-        <template #header>
-          <k-link @click="async ()=> await router.push({name:'Reports'})">View</k-link>
-        </template>
-        Generate and view reports
-      </k-card>
-      <k-card class="shadow border border-slate-200" header="Category | ">
-        <template #header>
-          <k-link @click="async ()=> await router.push({name:'categories'})">View</k-link>
-        </template>
-        Manage asset categories
-      </k-card>
-      <k-card  class="shadow border border-slate-200" header="Location | ">
-        <template #header>
-          <k-link @click="async ()=> await router.push({name:'Location'})">View</k-link>
-        </template>
-        Manage asset locations
-      </k-card>
-      <k-card class="shadow border border-slate-200" v-if="()=> !Capacitor.isNativePlatform() "  header="QR Generator | ">
-        <template #header>
-          <k-link @click="async ()=> await router.push({name:'Qr'})">View</k-link>
-        </template>
-        Generate QR codes for assets
-      </k-card>
-      <k-card class="shadow border border-slate-200" v-if="()=> !Capacitor.isNativePlatform() "  header="Excel Export | ">
-        <template #header>
-          <k-link @click="getExcel">Download</k-link>
-        </template>
-        Get Excel file of assets
-      </k-card>
-
+  <div class="p-4">
+    <section class="my-10 grid md:grid-cols-2 gap-4">
+      <Card>
+        <CardHeader class="flex flex-row items-center justify-between">
+          <CardTitle>Asset</CardTitle>
+          <Button variant="outline" @click="async () => await router.push({ name: 'Assets' })">View</Button>
+        </CardHeader>
+        <CardContent>
+          An overview of assets
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader class="flex flex-row items-center justify-between">
+          <CardTitle>Suppliers</CardTitle>
+          <Button variant="outline" @click="goToSupplier">View</Button>
+        </CardHeader>
+        <CardContent>
+          Manage suppliers and vendor information
+        </CardContent>
+      </Card>
+      <Card v-if="Capacitor.isNativePlatform()">
+        <CardHeader class="flex flex-row items-center justify-between">
+          <CardTitle>Asset Scan</CardTitle>
+          <Button variant="outline" @click="async () => { await router.push({ name: 'Scanner' }) }">View</Button>
+        </CardHeader>
+        <CardContent>
+          Scan assets using QR codes
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader class="flex flex-row items-center justify-between">
+          <CardTitle>Reports</CardTitle>
+          <Button variant="outline" @click="async () => await router.push({ name: 'Reports' })">View</Button>
+        </CardHeader>
+        <CardContent>
+          Generate and view reports
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader class="flex flex-row items-center justify-between">
+          <CardTitle>Category</CardTitle>
+          <Button variant="outline" @click="async () => await router.push({ name: 'categories' })">View</Button>
+        </CardHeader>
+        <CardContent>
+          Manage asset categories
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader class="flex flex-row items-center justify-between">
+          <CardTitle>Location</CardTitle>
+          <Button variant="outline" @click="async () => await router.push({ name: 'Location' })">View</Button>
+        </CardHeader>
+        <CardContent>
+          Manage asset locations
+        </CardContent>
+      </Card>
+      <Card v-if="!Capacitor.isNativePlatform()">
+        <CardHeader class="flex flex-row items-center justify-between">
+          <CardTitle>QR Generator</CardTitle>
+          <Button variant="outline" @click="async () => await router.push({ name: 'Qr' })">View</Button>
+        </CardHeader>
+        <CardContent>
+          Generate QR codes for assets
+        </CardContent>
+      </Card>
+      <Card v-if="!Capacitor.isNativePlatform()">
+        <CardHeader class="flex flex-row items-center justify-between">
+          <CardTitle>Excel Export</CardTitle>
+          <Button variant="outline" @click="getExcel">Download</Button>
+        </CardHeader>
+        <CardContent>
+          Get Excel file of assets
+        </CardContent>
+      </Card>
     </section>
-
   </div>
-
 </template>
 
 <style scoped>

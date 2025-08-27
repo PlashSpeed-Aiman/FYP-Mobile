@@ -1,61 +1,43 @@
 <template>
-    <section>
-        <k-block-title class="mx-2 text-xl">Report Asset View</k-block-title>
-        <kFab
-            @click="router.push({name: 'CreateReport'})"
-              class="fixed right-4-safe ios:top-15-safe material:top-18-safe z-20 bg-green-600"
-          >
-            <template #icon>
-              <img :src="PlusIcon" alt="plus icon" />
-            </template>
-          </kFab>
-        <kCard class ="block overflow-x-auto mt-8">
-            <k-table>
-                <k-table-head>
-                    <k-table-row header>
-                        <k-table-cell header> ID</k-table-cell>
-                        <k-table-cell header> SKU</k-table-cell>
-                        <k-table-cell header class="text-right"> DATE </k-table-cell>
-                        <k-table-cell header class="text-right"> ISSUES </k-table-cell>
-                        <k-table-cell header class="text-right"> REMARKS BY </k-table-cell>
-                    </k-table-row>
-                </k-table-head>
-                <k-table-body>
-                    <k-table-row v-for="report in reports">
-                        <k-table-cell  >{{report.id}}</k-table-cell>
-                        <k-table-cell>{{report.sku}}</k-table-cell>
-                        <k-table-cell class="text-right">{{report.reportDate}}</k-table-cell>
-                        <k-table-cell class="text-right">{{report.reportDescription}}</k-table-cell>
-                        <k-table-cell class="text-right">{{report.reportBy}}</k-table-cell>
-                    </k-table-row>
-                    </k-table-body>
-            </k-table>
-        </kCard>
-    </section>
+  <section class="p-4">
+    <div class="flex justify-between items-center mb-4">
+      <h1 class="text-2xl font-bold">Report Asset View</h1>
+      <Button @click="router.push({name: 'CreateReport'})" class="bg-green-600">
+        <img :src="PlusIcon" alt="plus icon" class="w-6 h-6" />
+      </Button>
+    </div>
+    <Card class="mt-8">
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>ID</TableHead>
+            <TableHead>SKU</TableHead>
+            <TableHead class="text-right">DATE</TableHead>
+            <TableHead class="text-right">ISSUES</TableHead>
+            <TableHead class="text-right">REMARKS BY</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          <TableRow v-for="report in reports" :key="report.id">
+            <TableCell>{{ report.id }}</TableCell>
+            <TableCell>{{ report.sku }}</TableCell>
+            <TableCell class="text-right">{{ report.reportDate }}</TableCell>
+            <TableCell class="text-right">{{ report.reportDescription }}</TableCell>
+            <TableCell class="text-right">{{ report.reportBy }}</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
+    </Card>
+  </section>
 </template>
 
 <script setup>
 import {onMounted, ref} from 'vue';
-import {
-  kBlockTitle,
-  kList,
-  kListInput, kApp as KApp, kButton as KButton,
-    kCard,
-    kTable,
-    kTableHead,
-    kTableBody,
-    kTableRow,
-    kTableCell,
-    kPage,
-    kNavbar,
-    kFab
-
-
-} from "konsta/vue";
+import { Button } from '@/components/ui/button'
+import { Card } from '@/components/ui/card'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import {useRouter} from "vue-router";
 import PlusIcon from '../../assets/plus-large-svgrepo-com.svg'
-import report from "./Report.vue";
-import owner from "../Owner/Owner.vue";
 
 const reports = ref([]);
 const router = useRouter();

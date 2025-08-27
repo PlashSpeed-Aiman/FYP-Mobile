@@ -1,19 +1,15 @@
 <script setup>
-import {onMounted, ref} from 'vue';
-import {
-  kBlockTitle,
-  kList,
-  kListInput, kApp as KApp, kButton as KButton,
-  kCard, kListItem as KListItem,
-  kDialog as KDialog,
-  kDialogButton as KDialogButton,
-} from "konsta/vue";
-import {useRouter} from "vue-router";
-const dialogOpened = ref(false);
+import { onMounted, ref } from 'vue';
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog'
+import { useRouter } from "vue-router";
 const owner = ref({});
 const router = useRouter();
-function getOwners(){
-  fetch('http://api-asset.zapzyntax.online/Owner/GetOwner/'+ router.currentRoute.value.params.id, {
+function getOwners() {
+  fetch('http://api-asset.zapzyntax.online/Owner/GetOwner/' + router.currentRoute.value.params.id, {
     method: 'GET',
     headers: {
       'Content-Type': 'application/json'
@@ -31,7 +27,7 @@ const deleteOwner = () => {
       'Content-Type': 'application/json'
     }
   }).then(response => {
-    router.push({name: 'Owners'});
+    router.push({ name: 'Owners' });
   });
 }
 const editOwner = () => {
@@ -42,10 +38,12 @@ const editOwner = () => {
     },
     body: JSON.stringify(owner.value)
   }).then(response => {
-    alert('Owner updated successfully');
-    return response.json();
-  }).then(data => {
-    owner.value = data;
+    if (response.ok) {
+      alert('Owner updated successfully');
+      owner.value = response.json();
+    } else {
+      alert('Error updating owner');
+    }
   });
 }
 
@@ -56,48 +54,45 @@ onMounted(() => {
 
 </script>
 <template>
-  <section>
-    <k-block-title class="mx-2 text-xl">Owner Asset View</k-block-title>
-      <k-card class="my-10" >
-          <k-list>
-              <k-list-item class="font-bold border-b" title="Owner Name: " >
-                  <template  #inner>
-                      <p class="font-normal">{{ owner?.name ?? 'Not Available' }}</p>
-                  </template>
-                <k-list-input :value="owner?.name"
-                              @input="owner.name = $event.target.value"  placeholder="Edit here" class=""></k-list-input>
-
-              </k-list-item>
-            <k-list-item class="font-bold border-b" title="Telephone Number: " >
-              <template  #inner>
-                <p class="font-normal">{{ owner?.telNo ?? 'Not Available' }}</p>
-              </template>
-              <k-list-input :value="owner?.telNo"
-                            @input="owner.telNo = $event.target.value"   placeholder="Edit here" class=""></k-list-input>
-              <div class="mx-4">
-                <k-button class="" @click="editOwner">Apply</k-button>
-                <k-button class="bg-red-600 border-none mt-1" @click="() => dialogOpened = true">Delete</k-button>
-              </div>
-              <k-dialog   :opened="dialogOpened" @close="dialogOpened = false">
-                <template #title>Deleting Owner</template>
-                Are you sure you want to delete this owner? This action cannot be undone.
-
-                <template #buttons>
-                  <k-dialog-button @click="dialogOpened = false">Cancel</k-dialog-button>
-                  <k-dialog-button @click="deleteOwner">Delete</k-dialog-button>
-                </template>
-
-              </k-dialog>
-            </k-list-item>
-          </k-list>
-      </k-card>
-      
-      <div class="px-5 ">
-      </div>
-    
-      <section class="flex gap-2 mx-5 my-4">
-
-      </section>
+  <section class="p-4">
+    <h1 class="text-2xl font-bold mb-4">Owner Asset View</h1>
+    <Card class="my-10">
+      <CardHeader>
+        <CardTitle>Owner Details</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <div class="grid gap-4">
+          <div class="grid gap-2">
+            <Label for="owner-name">Owner Name</Label>
+            <Input id="owner-name" v-model="owner.name" />
+          </div>
+          <div class="grid gap-2">
+            <Label for="tel-no">Telephone Number</Label>
+            <Input id="tel-no" v-model="owner.telNo" />
+          </div>
+          <div class="flex gap-2">
+            <Button @click="editOwner">Apply</Button>
+            <AlertDialog>
+              <AlertDialogTrigger as-child>
+                <Button variant="destructive">Delete</Button>
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>Deleting Owner</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    Are you sure you want to delete this owner? This action cannot be undone.
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                  <AlertDialogAction @click="deleteOwner">Delete</AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
+          </div>
+        </div>
+      </CardContent>
+    </Card>
   </section>
 </template>
 
